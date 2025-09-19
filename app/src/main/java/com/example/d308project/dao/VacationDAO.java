@@ -13,6 +13,7 @@ import java.util.List;
 
 @Dao
 public interface VacationDAO {
+
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     void insert(Vacation vacation);
 

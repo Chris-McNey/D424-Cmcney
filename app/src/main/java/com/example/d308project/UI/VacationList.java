@@ -2,15 +2,8 @@ package com.example.d308project.UI;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.view.Menu;
-import android.view.MenuItem;
-import android.view.View;
 
-import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -23,60 +16,92 @@ import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import java.util.List;
 
 public class VacationList extends AppCompatActivity {
+
     private Repository repository;
+    private VacationAdapter vacationAdapter;
+    private RecyclerView recyclerView;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_vacation_list);
-        FloatingActionButton fab=findViewById(R.id.floatingActionButton2);
-        fab.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                Intent intent=new Intent(VacationList.this, VacationDetails.class);
-                startActivity(intent);
-            }
+
+        repository = new Repository(getApplication());
+
+        FloatingActionButton fab = findViewById(R.id.floatingActionButton);
+        fab.setOnClickListener(v -> {
+            Intent intent = new Intent(VacationList.this, VacationDetails.class);
+            startActivity(intent);
         });
-        RecyclerView recyclerView=findViewById(R.id.recyclerview);
-        repository= new Repository(getApplication());
-        List<Vacation> allVacations=repository.getAllVacations();
-        final VacationAdapter vacationAdapter=new VacationAdapter(this);
-        recyclerView.setAdapter(vacationAdapter);
+
+        recyclerView = findViewById(R.id.recyclerview);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
+
+        vacationAdapter = new VacationAdapter(this);
+        recyclerView.setAdapter(vacationAdapter);
+
+        loadVacations();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        loadVacations();
+    }
+
+    private void loadVacations() {
+        List<Vacation> allVacations = repository.getAllVacations();
         vacationAdapter.setVacations(allVacations);
     }
-    public boolean onCreateOptionsMenu(Menu menu) {
+
+    @Override
+    public boolean onCreateOptionsMenu(android.view.Menu menu) {
         getMenuInflater().inflate(R.menu.menu_vacation_list, menu);
         return true;
     }
 
-    protected void onResume() {
-        super.onResume();
-        List<Vacation> allVacations = repository.getAllVacations();
-        RecyclerView recyclerView = findViewById(R.id.recyclerview);
-        final VacationAdapter vacationAdapter= new VacationAdapter(this);
-        recyclerView.setAdapter(vacationAdapter);
-        recyclerView.setLayoutManager(new LinearLayoutManager(this));
-        vacationAdapter.setVacations(allVacations);
+    @Override
+    public boolean onOptionsItemSelected(android.view.MenuItem item) {
+        int id = item.getItemId();
+
+        if (id == android.R.id.home) {
+            finish();
+            return true;
+        }
+
+        if (id == R.id.mysample) {
+            insertSampleData();
+            return true;
+        }
+
+        return super.onOptionsItemSelected(item);
     }
 
+    private void insertSampleData() {
+        Vacation osaka = new Vacation(0, "Osaka", "Imperial Hotel", "03/01/25", "03/06/25");
+        Vacation sriLanka = new Vacation(0, "Sri Lanka", "Ceylon Resort", "06/15/25", "06/22/25");
+        Vacation curitiba = new Vacation(0, "Curitiba", "Botanical Inn", "09/10/25", "09/15/25");
 
-    public boolean onOptionsItemSelected(MenuItem item) {
-        repository=new Repository(getApplication());
-        if(item.getItemId()==R.id.mysampleme) {
-            Vacation vacation=new Vacation(0, "bicycle vacation", 100.0);
-            repository.insert(vacation);
-            vacation = new Vacation(0,"Hawaii", 600.0);
-            repository.insert(vacation);
-            Excursion excursion = new Excursion(0, "Snorkeling", 200.0, 1);
-            repository.insert(excursion);
-            excursion = new Excursion(0, "Sail Boatin'", 400.0, 1);
-            repository.insert(excursion);
-            return true;
-        }
-        if(item.getItemId()==android.R.id.home){
-            this.finish();
-            return true;
-        }
-        return true;
+        repository.insert(osaka);
+        repository.insert(sriLanka);
+        repository.insert(curitiba);
+
+        Excursion osakaFoodTour = new Excursion(0, "Osaka Food Tour", 1);
+        Excursion osakaCastleVisit = new Excursion(0, "Osaka Castle Visit", 1);
+
+        Excursion sriLankaSafari = new Excursion(0, "Safari Adventure", 2);
+        Excursion sriLankaBeach = new Excursion(0, "Tropical Beach Day", 2);
+
+        Excursion curitibaMuseum = new Excursion(0, "Oscar Niemeyer Museum Visit", 3);
+        Excursion curitibaBotanical = new Excursion(0, "Botanical Garden Walk", 3);
+
+        repository.insert(osakaFoodTour);
+        repository.insert(osakaCastleVisit);
+        repository.insert(sriLankaSafari);
+        repository.insert(sriLankaBeach);
+        repository.insert(curitibaMuseum);
+        repository.insert(curitibaBotanical);
+
+        loadVacations();
     }
 }

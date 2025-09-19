@@ -1,43 +1,52 @@
 package com.example.d308project.entities;
-
 import androidx.room.Entity;
 import androidx.room.PrimaryKey;
-
 @Entity(tableName = "vacations")
 public class Vacation {
-
     @PrimaryKey(autoGenerate = true)
-    private int vacationID;
-    private String vacationName;
-    private double price;
-
-    public Vacation(int vacationID, String vacationName, double price) {
-        this.vacationID = vacationID;
-        this.vacationName = vacationName;
-        this.price = price;
+    public int vacationId;
+    private String vacationTitle;
+    private String vacationHotel;
+    private String startDate;
+    private String endDate;
+    public Vacation(int vacationId, String vacationTitle, String vacationHotel, String startDate, String endDate) {
+        this.vacationId = vacationId;
+        this.vacationTitle = vacationTitle;
+        this.vacationHotel = vacationHotel;
+        this.startDate = startDate;
+        this.endDate = endDate;
     }
-
-    public int getVacationID() {
-        return vacationID;
+    public String toString() {
+        return vacationTitle;
     }
-
-    public void setVacationID(int vacationID) {
-        this.vacationID = vacationID;
+    public int getVacationId() {
+        return vacationId;
     }
-
-    public String getVacationName() {
-        return vacationName;
+    public void setVacationId(int vacationId) {
+        this.vacationId = vacationId;
     }
-
-    public void setVacationName(String vacationName) {
-        this.vacationName = vacationName;
+    public String getVacationTitle() {
+        return vacationTitle;
     }
-
-    public double getPrice() {
-        return price;
+    public void setVacationTitle(String vacationTitle) {
+        this.vacationTitle = vacationTitle;
     }
-
-    public void setPrice(double price) {
-        this.price = price;
+    public String getVacationHotel() {
+        return vacationHotel;
+    }
+    public void setVacationHotel(String vacationHotel) {
+        this.vacationHotel = vacationHotel;
+    }
+    public String getStartDate() {
+        return startDate;
+    }
+    public void setStartDate(String startDate) {
+        this.startDate = startDate;
+    }
+    public String getEndDate() {
+        return endDate;
+    }
+    public void setEndDate(String endDate) {
+        this.endDate = endDate;
     }
 }

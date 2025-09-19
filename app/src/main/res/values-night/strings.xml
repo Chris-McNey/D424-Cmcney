@@ -5,9 +5,20 @@
     <string name="save_vacation">Save Vacation</string>
     <string name="delete_vacation">Delete Vacation</string>
     <string name="button">Button</string>
-    <string name="vacations_on_the_go">VACATIONS ON THE GO!</string>
+    <string name="vacations">Vacations when you need them!</string>
     <string name="vacationDetailButton">Button</string>
     <string name="textview">TextView</string>
     <string name="textview1">TextView</string>
     <string name="textview2">TextView</string>
+    <string name="main_image">Main image</string>
+    <string name="vacation_button">Vacation button</string>
+    <string name="home_screen">Home screen</string>
+    <string name="vacation_name">Vacation name:</string>
+    <string name="vacation_1">Vacation 1</string>
+    <string name="hotel_name">Hotel name:</string>
+    <string name="hotel">Hotel</string>
+    <string name="start_date">Start date</string>
+    <string name="end_date">End date</string>
+    <string name="save_vacationmenu">Save Vacation</string>
+    <string name="delete_vacationmenu">Delete Vacation</string>
 </resources>

@@ -1,9 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
-<menu xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:android="http://schemas.android.com/apk/res/android">
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
 
-    <item android:title="@string/save_vacation"
-        android:id="@+id/vacationsave"/>
-    <item android:title="@string/delete_vacation"
-        android:id="@+id/vacationdelete"/>
+    <item
+        android:id="@+id/vacationsave"
+        android:title="@string/save_vacationmenu"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/vacationdelete"
+        android:title="@string/delete_vacationmenu"
+        app:showAsAction="never" />
+
 </menu>

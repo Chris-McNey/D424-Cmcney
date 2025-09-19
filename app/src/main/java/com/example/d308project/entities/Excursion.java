@@ -5,16 +5,15 @@ import androidx.room.PrimaryKey;
 
 @Entity(tableName = "excursions")
 public class Excursion {
+
     @PrimaryKey(autoGenerate = true)
     private int excursionID;
-    private String excursionName;
-    private double price;
+    private String excursionTitle;
     private int vacationID;
 
-    public Excursion(int excursionID, String excursionName, double price, int vacationID) {
+    public Excursion(int excursionID, String excursionTitle, int vacationID) {
         this.excursionID = excursionID;
-        this.excursionName = excursionName;
-        this.price = price;
+        this.excursionTitle = excursionTitle;
         this.vacationID = vacationID;
     }
 
@@ -26,20 +25,12 @@ public class Excursion {
         this.excursionID = excursionID;
     }
 
-    public String getExcursionName() {
-        return excursionName;
+    public String getExcursionTitle() {
+        return excursionTitle;
     }
 
-    public void setExcursionName(String excursionName) {
-        this.excursionName = excursionName;
-    }
-
-    public double getPrice() {
-        return price;
-    }
-
-    public void setPrice(double price) {
-        this.price = price;
+    public void setExcursionTitle(String excursionTitle) {
+        this.excursionTitle = excursionTitle;
     }
 
     public int getVacationID() {

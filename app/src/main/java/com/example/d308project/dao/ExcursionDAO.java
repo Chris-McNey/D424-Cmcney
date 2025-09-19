@@ -22,9 +22,9 @@ public interface ExcursionDAO {
     @Delete
     void delete(Excursion excursion);
 
-    @Query("SELECT * FROM EXCURSIONS ORDER BY excursionID ASC")
+    @Query("SELECT * FROM excursions ORDER BY excursionID ASC")
     List<Excursion> getAllExcursions();
 
-    @Query("SELECT * FROM EXCURSIONS WHERE vacationID=:prod ORDER BY excursionID ASC")
-    List<Excursion> getAssociatedExcursions(int prod);
+    @Query("SELECT * FROM excursions WHERE vacationID=:vacation ORDER BY excursionID ASC")
+    List<Excursion> getAssociatedExcursions(int vacation);
 }
