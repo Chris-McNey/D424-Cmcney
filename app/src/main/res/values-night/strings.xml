@@ -21,4 +21,13 @@
     <string name="end_date">End date</string>
     <string name="save_vacationmenu">Save Vacation</string>
     <string name="delete_vacationmenu">Delete Vacation</string>
+    <string name="save_excursion">Save Excursion</string>
+    <string name="delete_excursion">Delete Excursion</string>
+    <string name="add_sample_data">Add Sample Data</string>
+    <string name="share">Share</string>
+    <string name="alert_full">Alert Full</string>
+    <string name="alert_end">Alert End</string>
+    <string name="alert_start">Alert Start</string>
+    <string name="delete_vacation2">Delete Vacation</string>
+    <string name="save_vacation2">Save Vacation</string>
 </resources>

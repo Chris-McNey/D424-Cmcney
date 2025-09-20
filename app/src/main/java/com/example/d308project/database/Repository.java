@@ -14,15 +14,15 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 
 public class Repository {
-    private final ExcursionDAO mExcursionDAO;
-    private final VacationDAO mVacationDAO;
+    private final ExcursionDAO ExcursionDAO;
+    private final VacationDAO VacationDAO;
     private static final int NUMBER_OF_THREADS = 4;
     static final ExecutorService databaseExecutor = Executors.newFixedThreadPool(NUMBER_OF_THREADS);
 
     public Repository(Application application) {
         VacationDatabaseBuilder db = VacationDatabaseBuilder.getDatabase(application);
-        mExcursionDAO = db.excursionDAO();
-        mVacationDAO = db.vacationDAO();
+        ExcursionDAO = db.excursionDAO();
+        VacationDAO = db.vacationDAO();
     }
 
     public List<Vacation> getAllVacations() {
@@ -30,7 +30,7 @@ public class Repository {
             Future<List<Vacation>> future = databaseExecutor.submit(new Callable<List<Vacation>>() {
                 @Override
                 public List<Vacation> call() {
-                    return mVacationDAO.getAllVacations();
+                    return VacationDAO.getAllVacations();
                 }
             });
             return future.get();
@@ -44,7 +44,7 @@ public class Repository {
             Future<List<Excursion>> future = databaseExecutor.submit(new Callable<List<Excursion>>() {
                 @Override
                 public List<Excursion> call() {
-                    return mExcursionDAO.getAllExcursions();
+                    return ExcursionDAO.getAllExcursions();
                 }
             });
             return future.get();
@@ -58,7 +58,7 @@ public class Repository {
             Future<List<Excursion>> future = databaseExecutor.submit(new Callable<List<Excursion>>() {
                 @Override
                 public List<Excursion> call() {
-                    return mExcursionDAO.getAssociatedExcursions(vacationID);
+                    return ExcursionDAO.getAssociatedExcursions(vacationID);
                 }
             });
             return future.get();
@@ -68,26 +68,26 @@ public class Repository {
     }
 
     public void insert(Vacation vacation) {
-        databaseExecutor.execute(() -> mVacationDAO.insert(vacation));
+        databaseExecutor.execute(() -> VacationDAO.insert(vacation));
     }
 
     public void update(Vacation vacation) {
-        databaseExecutor.execute(() -> mVacationDAO.update(vacation));
+        databaseExecutor.execute(() -> VacationDAO.update(vacation));
     }
 
     public void delete(Vacation vacation) {
-        databaseExecutor.execute(() -> mVacationDAO.delete(vacation));
+        databaseExecutor.execute(() -> VacationDAO.delete(vacation));
     }
 
     public void insert(Excursion excursion) {
-        databaseExecutor.execute(() -> mExcursionDAO.insert(excursion));
+        databaseExecutor.execute(() -> ExcursionDAO.insert(excursion));
     }
 
     public void update(Excursion excursion) {
-        databaseExecutor.execute(() -> mExcursionDAO.update(excursion));
+        databaseExecutor.execute(() -> ExcursionDAO.update(excursion));
     }
 
     public void delete(Excursion excursion) {
-        databaseExecutor.execute(() -> mExcursionDAO.delete(excursion));
+        databaseExecutor.execute(() -> ExcursionDAO.delete(excursion));
     }
 }

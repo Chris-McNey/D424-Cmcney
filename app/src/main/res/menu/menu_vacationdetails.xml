@@ -3,13 +3,27 @@
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
     <item
-        android:id="@+id/vacationsave"
-        android:title="@string/save_vacationmenu"
-        app:showAsAction="never" />
+        android:id="@+id/vacationSave"
+        android:title="@string/save_vacation2" />
 
     <item
-        android:id="@+id/vacationdelete"
-        android:title="@string/delete_vacationmenu"
-        app:showAsAction="never" />
+        android:id="@+id/vacationDelete"
+        android:title="@string/delete_vacation2" />
+
+    <item
+        android:id="@+id/alertStart"
+        android:title="@string/alert_start" />
+
+    <item
+        android:id="@+id/alertEnd"
+        android:title="@string/alert_end" />
+
+    <item
+        android:id="@+id/alertFull"
+        android:title="@string/alert_full" />
+
+    <item
+        android:id="@+id/share"
+        android:title="@string/share" />
 
 </menu>
