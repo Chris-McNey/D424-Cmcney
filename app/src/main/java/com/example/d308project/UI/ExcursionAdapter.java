@@ -16,9 +16,9 @@ import com.example.d308project.entities.Excursion;
 import java.util.List;
 
 public class ExcursionAdapter extends RecyclerView.Adapter<ExcursionAdapter.ExcursionViewHolder> {
-    private List<Excursion> Excursions;
+    private List<Excursion> excursions;
     private final Context context;
-    private final LayoutInflater Inflater;
+    private final LayoutInflater inflater;
 
     class ExcursionViewHolder extends RecyclerView.ViewHolder {
         private final TextView excursionItemView;
@@ -30,11 +30,12 @@ public class ExcursionAdapter extends RecyclerView.Adapter<ExcursionAdapter.Excu
                 @Override
                 public void onClick(View view) {
                     int position = getAdapterPosition();
-                    final Excursion current = Excursions.get(position);
+                    final Excursion current = excursions.get(position);
                     Intent intent = new Intent(context, ExcursionDetails.class);
                     intent.putExtra("id", current.getExcursionID());
                     intent.putExtra("title", current.getExcursionTitle());
                     intent.putExtra("vacationID", current.getVacationID());
+                    intent.putExtra("excursionDate", current.getExcursionDate());
                     context.startActivity(intent);
                 }
             });
@@ -42,21 +43,21 @@ public class ExcursionAdapter extends RecyclerView.Adapter<ExcursionAdapter.Excu
     }
 
     public ExcursionAdapter(Context context) {
-        Inflater = LayoutInflater.from(context);
+        inflater = LayoutInflater.from(context);
         this.context = context;
     }
 
     @NonNull
     @Override
     public ExcursionViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        View itemView = Inflater.inflate(R.layout.excursion_list_item, parent, false);
+        View itemView = inflater.inflate(R.layout.excursion_list_item, parent, false);
         return new ExcursionViewHolder(itemView);
     }
 
     @Override
     public void onBindViewHolder(@NonNull ExcursionViewHolder holder, int position) {
-        if (Excursions != null) {
-            Excursion current = Excursions.get(position);
+        if (excursions != null) {
+            Excursion current = excursions.get(position);
             String title = current.getExcursionTitle();
             holder.excursionItemView.setText(title);
         } else {
@@ -65,12 +66,13 @@ public class ExcursionAdapter extends RecyclerView.Adapter<ExcursionAdapter.Excu
     }
 
     public void setExcursions(List<Excursion> excursions) {
-        Excursions = excursions;
+        this.excursions = excursions;
         notifyDataSetChanged();
     }
 
+    @Override
     public int getItemCount() {
-        if (Excursions != null) return Excursions.size();
+        if (excursions != null) return excursions.size();
         else return 0;
     }
 }
