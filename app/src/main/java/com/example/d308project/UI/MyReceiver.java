@@ -1,6 +1,5 @@
 package com.example.d308project.UI;
 
-import android.app.Notification;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
 import android.content.BroadcastReceiver;
@@ -12,31 +11,34 @@ import androidx.core.app.NotificationCompat;
 import com.example.d308project.R;
 
 public class MyReceiver extends BroadcastReceiver {
-    String channel_id = "test";
-    static int notificationID;
+
+    private static final String CHANNEL_ID = "vacation_alert_channel";
+    private static int notificationID = 0;
 
     @Override
     public void onReceive(Context context, Intent intent) {
-        Toast.makeText(context, intent.getStringExtra("key"), Toast.LENGTH_LONG).show();
-        createNotificationChannel(context, channel_id);
-        Notification n = new NotificationCompat.Builder(context, channel_id)
+        String message = intent.getStringExtra("key");
+        Toast.makeText(context, message, Toast.LENGTH_LONG).show();
+        createChannel(context);
+        NotificationCompat.Builder nb = new NotificationCompat.Builder(context, CHANNEL_ID)
                 .setSmallIcon(R.drawable.ic_launcher_foreground)
-                .setContentText(intent.getStringExtra("key"))
-                .setContentTitle("Vacation Alert").build();
-        NotificationManager notificationManager = (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
-        notificationManager.notify(notificationID++, n);
+                .setContentTitle("Vacation Alert")
+                .setContentText(message)
+                .setPriority(NotificationCompat.PRIORITY_HIGH)
+                .setAutoCancel(true);
+        NotificationManager nm = (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
+        if (nm != null) nm.notify(notificationID++, nb.build());
     }
 
-    private void createNotificationChannel(Context context, String CHANNEL_ID) {
-        CharSequence name = "mychannelname";
-        String description = "mychanneldescription";
-        int importance = NotificationManager.IMPORTANCE_HIGH;
-        NotificationChannel channel = null;
+    private void createChannel(Context context) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            channel = new NotificationChannel(CHANNEL_ID, name, importance);
-            channel.setDescription(description);
-            NotificationManager notificationManager = context.getSystemService(NotificationManager.class);
-            notificationManager.createNotificationChannel(channel);
+            CharSequence name = "Vacation Alerts";
+            String desc = "Alerts for vacations and excursions";
+            int importance = NotificationManager.IMPORTANCE_HIGH;
+            NotificationChannel channel = new NotificationChannel(CHANNEL_ID, name, importance);
+            channel.setDescription(desc);
+            NotificationManager nm = context.getSystemService(NotificationManager.class);
+            if (nm != null) nm.createNotificationChannel(channel);
         }
     }
 }

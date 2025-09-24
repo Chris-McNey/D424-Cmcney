@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <item
+        android:id="@+id/vacationSave"
+        android:title="Save Vacation"
+        app:showAsAction="always"/>
+
+    <item
+        android:id="@+id/vacationDelete"
+        android:title="Delete Vacation"
+        app:showAsAction="always"/>
+
+    <item
+        android:id="@+id/alertStart"
+        android:title="Set Start Alert"
+        app:showAsAction="never"/>
+
+    <item
+        android:id="@+id/alertEnd"
+        android:title="Set End Alert"
+        app:showAsAction="never"/>
+
+    <item
+        android:id="@+id/alertFull"
+        android:title="Set Start &amp; End Alerts"
+        app:showAsAction="never"/>
+
+    <item
+        android:id="@+id/share"
+        android:title="Share Vacation"
+        app:showAsAction="never"/>
+</menu>

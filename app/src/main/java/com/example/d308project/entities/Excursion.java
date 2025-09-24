@@ -5,7 +5,6 @@ import androidx.room.PrimaryKey;
 
 @Entity(tableName = "excursions")
 public class Excursion {
-
     @PrimaryKey(autoGenerate = true)
     private int excursionID;
     private String excursionTitle;

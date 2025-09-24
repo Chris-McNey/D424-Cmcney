@@ -6,19 +6,16 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
-
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
-
 import com.example.d308project.R;
 import com.example.d308project.entities.Vacation;
-
 import java.util.ArrayList;
 import java.util.List;
 
 public class VacationAdapter extends RecyclerView.Adapter<VacationAdapter.VacationViewHolder> {
 
-    private List<Vacation> mVacations = new ArrayList<>();
+    private List<Vacation> Vacations = new ArrayList<>();
     private final Context context;
 
     public VacationAdapter(Context context) {
@@ -26,11 +23,13 @@ public class VacationAdapter extends RecyclerView.Adapter<VacationAdapter.Vacati
     }
 
     public class VacationViewHolder extends RecyclerView.ViewHolder implements View.OnClickListener {
-        private final TextView vacationItemView;
+        private final TextView vacationTitleText;
+        private final TextView vacationDateText;
 
         public VacationViewHolder(@NonNull View itemView) {
             super(itemView);
-            vacationItemView = itemView.findViewById(R.id.textView2);
+            vacationTitleText = itemView.findViewById(R.id.excursionTitleText);
+            vacationDateText = itemView.findViewById(R.id.excursionDateText);
             itemView.setOnClickListener(this);
         }
 
@@ -38,7 +37,7 @@ public class VacationAdapter extends RecyclerView.Adapter<VacationAdapter.Vacati
         public void onClick(View view) {
             int position = getAdapterPosition();
             if (position != RecyclerView.NO_POSITION) {
-                Vacation current = mVacations.get(position);
+                Vacation current = Vacations.get(position);
                 Intent intent = new Intent(context, VacationDetails.class);
                 intent.putExtra("id", current.getVacationId());
                 intent.putExtra("title", current.getVacationTitle());
@@ -59,17 +58,18 @@ public class VacationAdapter extends RecyclerView.Adapter<VacationAdapter.Vacati
 
     @Override
     public void onBindViewHolder(@NonNull VacationViewHolder holder, int position) {
-        Vacation current = mVacations.get(position);
-        holder.vacationItemView.setText(current.getVacationTitle());
+        Vacation current = Vacations.get(position);
+        holder.vacationTitleText.setText(current.getVacationTitle());
+        holder.vacationDateText.setText(current.getStartDate() + " - " + current.getEndDate());
     }
 
     @Override
     public int getItemCount() {
-        return mVacations.size();
+        return Vacations.size();
     }
 
     public void setVacations(List<Vacation> vacations) {
-        mVacations = new ArrayList<>(vacations);
+        Vacations = new ArrayList<>(vacations);
         notifyDataSetChanged();
     }
 }

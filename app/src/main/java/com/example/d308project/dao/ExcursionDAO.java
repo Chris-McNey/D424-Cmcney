@@ -13,7 +13,7 @@ import java.util.List;
 
 @Dao
 public interface ExcursionDAO {
-    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
     void insert(Excursion excursion);
 
     @Update
@@ -25,6 +25,6 @@ public interface ExcursionDAO {
     @Query("SELECT * FROM excursions ORDER BY excursionID ASC")
     List<Excursion> getAllExcursions();
 
-    @Query("SELECT * FROM excursions WHERE vacationID=:vacation ORDER BY excursionID ASC")
-    List<Excursion> getAssociatedExcursions(int vacation);
+    @Query("SELECT * FROM excursions WHERE vacationID = :vacationId ORDER BY excursionID ASC")
+    List<Excursion> getAssociatedExcursions(int vacationId);
 }

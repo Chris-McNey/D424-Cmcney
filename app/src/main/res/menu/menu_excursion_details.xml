@@ -4,10 +4,16 @@
 
     <item
         android:id="@+id/excursionSave"
-        android:title="@string/save_excursion" />
+        android:title="Save Excursion"
+        app:showAsAction="always"/>
 
     <item
         android:id="@+id/excursionDelete"
-        android:title="@string/delete_excursion" />
+        android:title="Delete Excursion"
+        app:showAsAction="always"/>
 
+    <item
+        android:id="@+id/excursionAlert"
+        android:title="Set Alert"
+        app:showAsAction="never"/>
 </menu>

@@ -2,22 +2,18 @@ package com.example.d308project.UI;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.view.Menu;
-import android.view.MenuItem;
-
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
-
 import com.example.d308project.R;
 import com.example.d308project.database.Repository;
 import com.example.d308project.entities.Excursion;
 import com.example.d308project.entities.Vacation;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
-
 import java.util.List;
 
 public class VacationList extends AppCompatActivity {
+
     private Repository repository;
     private VacationAdapter vacationAdapter;
     private RecyclerView recyclerView;
@@ -31,7 +27,7 @@ public class VacationList extends AppCompatActivity {
 
         FloatingActionButton fab = findViewById(R.id.floatingActionButton);
         fab.setOnClickListener(v -> {
-            Intent intent = new Intent(VacationList.this, VacationDetails.class);
+            Intent intent = new Intent(this, VacationDetails.class);
             startActivity(intent);
         });
 
@@ -56,23 +52,17 @@ public class VacationList extends AppCompatActivity {
     }
 
     @Override
-    public boolean onCreateOptionsMenu(Menu menu) {
+    public boolean onCreateOptionsMenu(android.view.Menu menu) {
         getMenuInflater().inflate(R.menu.menu_vacation_list, menu);
         return true;
     }
 
     @Override
-    public boolean onOptionsItemSelected(MenuItem item) {
-        if (item.getItemId() == android.R.id.home) {
-            finish();
-            return true;
-        }
-
+    public boolean onOptionsItemSelected(android.view.MenuItem item) {
         if (item.getItemId() == R.id.mysample) {
             insertSampleData();
             return true;
         }
-
         return super.onOptionsItemSelected(item);
     }
 
