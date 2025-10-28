@@ -28,4 +28,4 @@ compileSdk 36
 
 # Git repository
 
-https://gitlab.com/wgu-gitlab-environment/student-repos/cmcney/d308-mobile-application-development-android.git
+https://gitlab.com/wgu-gitlab-environment/student-repos/cmcney/d424-software-engineering-capstone.git
