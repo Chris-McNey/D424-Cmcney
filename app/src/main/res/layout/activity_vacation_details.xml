@@ -31,7 +31,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Vacation Title: "
+                    android:text="Vacation Title:"
                     android:padding="8dp" />
 
                 <EditText
@@ -52,7 +52,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Hotel Name: "
+                    android:text="Hotel Name:"
                     android:padding="8dp" />
 
                 <EditText
@@ -80,11 +80,20 @@
                 android:padding="12dp"
                 android:layout_marginBottom="12dp" />
 
+            <SearchView
+                android:id="@+id/searchExcursion"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:iconifiedByDefault="false"
+                android:queryHint="Search Excursions..."
+                android:layout_marginBottom="12dp"
+                android:padding="8dp" />
+
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/excursionrecyclerview"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp" />
+                android:layout_marginTop="8dp" />
 
         </LinearLayout>
     </ScrollView>

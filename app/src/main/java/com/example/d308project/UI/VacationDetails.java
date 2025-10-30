@@ -7,6 +7,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
 import android.widget.EditText;
+import android.widget.SearchView;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -38,6 +39,9 @@ public class VacationDetails extends AppCompatActivity {
     private final Calendar myCalendarEnd = Calendar.getInstance();
     private final List<Excursion> filteredExcursions = new ArrayList<>();
     private DatePickerDialog.OnDateSetListener startDateListener, endDateListener;
+    private ExcursionAdapter excursionAdapter;
+    private RecyclerView recyclerView;
+    private SearchView searchView;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -49,6 +53,7 @@ public class VacationDetails extends AppCompatActivity {
         editHotel = findViewById(R.id.hoteltext);
         editStartDate = findViewById(R.id.startDate);
         editEndDate = findViewById(R.id.endDate);
+        searchView = findViewById(R.id.searchExcursion);
 
         vacationID = getIntent().getIntExtra("id", -1);
         String title = getIntent().getStringExtra("title");
@@ -70,12 +75,26 @@ public class VacationDetails extends AppCompatActivity {
             startActivity(intent);
         });
 
-        RecyclerView recyclerView = findViewById(R.id.excursionrecyclerview);
-        ExcursionAdapter excursionAdapter = new ExcursionAdapter(this);
+        recyclerView = findViewById(R.id.excursionrecyclerview);
+        excursionAdapter = new ExcursionAdapter(this);
         recyclerView.setAdapter(excursionAdapter);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
 
-        loadExcursions(excursionAdapter);
+        loadExcursions();
+
+        searchView.setOnQueryTextListener(new SearchView.OnQueryTextListener() {
+            @Override
+            public boolean onQueryTextSubmit(String query) {
+                filterExcursions(query);
+                return true;
+            }
+
+            @Override
+            public boolean onQueryTextChange(String newText) {
+                filterExcursions(newText);
+                return true;
+            }
+        });
     }
 
     private void setupDatePicker() {
@@ -98,12 +117,24 @@ public class VacationDetails extends AppCompatActivity {
                 myCalendarEnd.get(Calendar.DAY_OF_MONTH)).show());
     }
 
-    private void loadExcursions(ExcursionAdapter adapter) {
+    private void loadExcursions() {
         filteredExcursions.clear();
         for (Excursion e : repository.getAllExcursions()) {
             if (e.getVacationID() == vacationID) filteredExcursions.add(e);
         }
-        adapter.setExcursions(filteredExcursions);
+        excursionAdapter.setExcursions(filteredExcursions);
+    }
+
+    private void filterExcursions(String query) {
+        List<Excursion> filteredList = new ArrayList<>();
+        for (Excursion e : repository.getAllExcursions()) {
+            if (e.getVacationID() == vacationID &&
+                    (e.getExcursionTitle().toLowerCase().contains(query.toLowerCase()) ||
+                            e.getExcursionDate().toLowerCase().contains(query.toLowerCase()))) {
+                filteredList.add(e);
+            }
+        }
+        excursionAdapter.setExcursions(filteredList);
     }
 
     @Override
@@ -222,7 +253,6 @@ public class VacationDetails extends AppCompatActivity {
         shareData.append("Start date: ").append(editStartDate.getText()).append("\n");
         shareData.append("End date: ").append(editEndDate.getText()).append("\n");
 
-        // Include excursions
         if (!filteredExcursions.isEmpty()) {
             shareData.append("Excursions:\n");
             for (Excursion e : filteredExcursions) {
