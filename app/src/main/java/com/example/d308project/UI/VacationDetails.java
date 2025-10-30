@@ -200,9 +200,11 @@ public class VacationDetails extends AppCompatActivity {
             List<Vacation> vacations = repository.getAllVacations();
             vacationID = vacations.isEmpty() ? 1 : vacations.get(vacations.size() - 1).getVacationId() + 1;
             vacation = new Vacation(vacationID, title, hotel, startDateString, endDateString);
+            //add data to database
             repository.insert(vacation);
         } else {
             vacation = new Vacation(vacationID, title, hotel, startDateString, endDateString);
+            //modify data in database
             repository.update(vacation);
         }
 
@@ -223,6 +225,7 @@ public class VacationDetails extends AppCompatActivity {
             }
         }
 
+        //delete data from database
         repository.delete(currentVacation);
         Toast.makeText(this, currentVacation.getVacationTitle() + " was deleted", Toast.LENGTH_LONG).show();
         finish();

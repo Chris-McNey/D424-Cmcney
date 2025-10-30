@@ -6,11 +6,10 @@ import com.example.d308project.dao.VacationDAO;
 import com.example.d308project.entities.Excursion;
 import com.example.d308project.entities.Vacation;
 import java.util.List;
-import java.util.concurrent.Callable;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
-
+//database
 public class Repository {
     private final ExcursionDAO excursionDAO;
     private final VacationDAO vacationDAO;
@@ -31,7 +30,6 @@ public class Repository {
             throw new RuntimeException(e);
         }
     }
-
     public List<Excursion> getAllExcursions() {
         try {
             Future<List<Excursion>> future = databaseExecutor.submit(() -> excursionDAO.getAllExcursions());
@@ -40,7 +38,6 @@ public class Repository {
             throw new RuntimeException(e);
         }
     }
-
     public List<Excursion> getAssociatedExcursions(int vacationID) {
         try {
             Future<List<Excursion>> future = databaseExecutor.submit(() -> excursionDAO.getAssociatedExcursions(vacationID));
@@ -49,28 +46,11 @@ public class Repository {
             throw new RuntimeException(e);
         }
     }
-
-    public void insert(Vacation vacation) {
-        databaseExecutor.execute(() -> vacationDAO.insert(vacation));
-    }
-
-    public void update(Vacation vacation) {
-        databaseExecutor.execute(() -> vacationDAO.update(vacation));
-    }
-
-    public void delete(Vacation vacation) {
-        databaseExecutor.execute(() -> vacationDAO.delete(vacation));
-    }
-
-    public void insert(Excursion excursion) {
-        databaseExecutor.execute(() -> excursionDAO.insert(excursion));
-    }
-
-    public void update(Excursion excursion) {
-        databaseExecutor.execute(() -> excursionDAO.update(excursion));
-    }
-
-    public void delete(Excursion excursion) {
-        databaseExecutor.execute(() -> excursionDAO.delete(excursion));
-    }
+    //add, modify, and delete data
+    public void insert(Vacation vacation) { databaseExecutor.execute(() -> vacationDAO.insert(vacation)); }
+    public void update(Vacation vacation) { databaseExecutor.execute(() -> vacationDAO.update(vacation)); }
+    public void delete(Vacation vacation) { databaseExecutor.execute(() -> vacationDAO.delete(vacation)); }
+    public void insert(Excursion excursion) { databaseExecutor.execute(() -> excursionDAO.insert(excursion)); }
+    public void update(Excursion excursion) { databaseExecutor.execute(() -> excursionDAO.update(excursion)); }
+    public void delete(Excursion excursion) { databaseExecutor.execute(() -> excursionDAO.delete(excursion)); }
 }

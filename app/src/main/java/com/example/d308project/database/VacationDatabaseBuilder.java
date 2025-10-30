@@ -8,6 +8,7 @@ import com.example.d308project.dao.ExcursionDAO;
 import com.example.d308project.dao.VacationDAO;
 import com.example.d308project.entities.Excursion;
 import com.example.d308project.entities.Vacation;
+import net.sqlcipher.database.SupportFactory;
 
 @Database(entities = {Vacation.class, Excursion.class}, version = 5, exportSchema = false)
 public abstract class VacationDatabaseBuilder extends RoomDatabase {
@@ -20,8 +21,12 @@ public abstract class VacationDatabaseBuilder extends RoomDatabase {
         if (INSTANCE == null) {
             synchronized (VacationDatabaseBuilder.class) {
                 if (INSTANCE == null) {
+                    final byte[] passphrase = "Passphrase".getBytes();
+                    SupportFactory factory = new SupportFactory(passphrase);
+
                     INSTANCE = Room.databaseBuilder(context.getApplicationContext(),
                                     VacationDatabaseBuilder.class, "MyVacationDatabase.db")
+                            .openHelperFactory(factory)
                             .fallbackToDestructiveMigration()
                             .build();
                 }
