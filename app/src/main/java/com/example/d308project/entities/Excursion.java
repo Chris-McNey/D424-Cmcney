@@ -5,6 +5,7 @@ import androidx.room.PrimaryKey;
 
 @Entity(tableName = "excursions")
 public class Excursion {
+    //example of encapsulation
     @PrimaryKey(autoGenerate = true)
     private int excursionID;
     private String excursionTitle;

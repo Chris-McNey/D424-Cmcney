@@ -6,6 +6,7 @@ import android.widget.Button;
 import androidx.appcompat.app.AppCompatActivity;
 import com.example.d308project.R;
 
+//example of inheritance
 public class MainActivity extends AppCompatActivity {
 
     public static int numAlert = 0;

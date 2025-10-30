@@ -32,7 +32,7 @@ public class ExcursionAdapter extends RecyclerView.Adapter<ExcursionAdapter.Excu
             excursionDateText = itemView.findViewById(R.id.excursionDateText);
             itemView.setOnClickListener(this);
         }
-
+// example of polymorphism
         @Override
         public void onClick(View view) {
             int position = getAdapterPosition();
