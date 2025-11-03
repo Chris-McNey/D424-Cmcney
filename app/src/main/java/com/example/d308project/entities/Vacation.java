@@ -60,6 +60,10 @@ public class Vacation {
         this.endDate = endDate;
     }
 
+    public String getHotelName() {
+        return vacationHotel;
+    }
+
     @Override
     public String toString() {
         return vacationTitle;

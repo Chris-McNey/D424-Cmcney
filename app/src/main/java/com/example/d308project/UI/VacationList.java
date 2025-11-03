@@ -1,7 +1,16 @@
 package com.example.d308project.UI;
 
 import android.content.Intent;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.Paint;
+import android.graphics.pdf.PdfDocument;
 import android.os.Bundle;
+import android.os.Environment;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.SearchView;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -11,6 +20,9 @@ import com.example.d308project.database.Repository;
 import com.example.d308project.entities.Excursion;
 import com.example.d308project.entities.Vacation;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -91,8 +103,12 @@ public class VacationList extends AppCompatActivity {
 
     @Override
     public boolean onOptionsItemSelected(android.view.MenuItem item) {
-        if (item.getItemId() == R.id.mysample) {
+        int id = item.getItemId();
+        if (id == R.id.mysample) {
             insertSampleData();
+            return true;
+        } else if (id == R.id.generate_pdf) {
+            generateVacationReport();
             return true;
         }
         return super.onOptionsItemSelected(item);
@@ -122,5 +138,110 @@ public class VacationList extends AppCompatActivity {
         repository.insert(curitibaBotanical);
 
         loadVacations();
+    }
+
+    private void generateVacationReport() {
+        List<Vacation> vacations = repository.getAllVacations();
+        List<Excursion> excursions = repository.getAllExcursions();
+
+        if (vacations.isEmpty()) {
+            Toast.makeText(this, "No vacations to include in report.", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        PdfDocument pdfDocument = new PdfDocument();
+        PdfDocument.PageInfo pageInfo = new PdfDocument.PageInfo.Builder(595, 842, 1).create();
+        PdfDocument.Page page = pdfDocument.startPage(pageInfo);
+        Canvas canvas = page.getCanvas();
+
+        Paint titlePaint = new Paint();
+        titlePaint.setTextSize(18);
+        titlePaint.setFakeBoldText(true);
+        titlePaint.setColor(Color.BLACK);
+
+        TextPaint textPaint = new TextPaint();
+        textPaint.setTextSize(12);
+        textPaint.setColor(Color.BLACK);
+
+        int xMargin = 40;
+        int y = 60;
+        int pageHeight = pageInfo.getPageHeight();
+
+        String timestamp = "Generated on: " + java.text.DateFormat.getDateTimeInstance().format(new java.util.Date());
+        canvas.drawText(timestamp, xMargin, y, textPaint);
+        y += 30;
+
+        canvas.drawText("Vacation Report", xMargin, y, titlePaint);
+        y += 30;
+
+        for (Vacation v : vacations) {
+            String vacationHeader = "Vacation: " + v.getVacationTitle() + " (" + v.getStartDate() + " - " + v.getEndDate() + ")";
+            StaticLayout vacationLayout = new StaticLayout(
+                    vacationHeader, textPaint, canvas.getWidth() - 2 * xMargin,
+                    Layout.Alignment.ALIGN_NORMAL, 1.0f, 0, false);
+            canvas.save();
+            canvas.translate(xMargin, y);
+            vacationLayout.draw(canvas);
+            canvas.restore();
+            y += vacationLayout.getHeight() + 10;
+
+            String hotelLine = "Hotel: " + v.getVacationHotel();
+            StaticLayout hotelLayout = new StaticLayout(
+                    hotelLine, textPaint, canvas.getWidth() - 2 * xMargin,
+                    Layout.Alignment.ALIGN_NORMAL, 1.0f, 0, false);
+            canvas.save();
+            canvas.translate(xMargin, y);
+            hotelLayout.draw(canvas);
+            canvas.restore();
+            y += hotelLayout.getHeight() + 10;
+
+            for (Excursion e : excursions) {
+                if (e.getVacationID() == v.getVacationId()) {
+                    String excursionText = "- Excursion: " + e.getExcursionTitle() + " (" + e.getExcursionDate() + ")";
+                    StaticLayout excursionLayout = new StaticLayout(
+                            excursionText, textPaint, canvas.getWidth() - 2 * xMargin,
+                            Layout.Alignment.ALIGN_NORMAL, 1.0f, 0, false);
+
+                    if (y + excursionLayout.getHeight() > pageHeight - 60) {
+                        pdfDocument.finishPage(page);
+                        pageInfo = new PdfDocument.PageInfo.Builder(595, 842, pdfDocument.getPages().size() + 1).create();
+                        page = pdfDocument.startPage(pageInfo);
+                        canvas = page.getCanvas();
+                        y = 60;
+                    }
+
+                    canvas.save();
+                    canvas.translate(xMargin, y);
+                    excursionLayout.draw(canvas);
+                    canvas.restore();
+                    y += excursionLayout.getHeight() + 10;
+                }
+            }
+
+            y += 20;
+            if (y > pageHeight - 60) {
+                pdfDocument.finishPage(page);
+                pageInfo = new PdfDocument.PageInfo.Builder(595, 842, pdfDocument.getPages().size() + 1).create();
+                page = pdfDocument.startPage(pageInfo);
+                canvas = page.getCanvas();
+                y = 60;
+            }
+        }
+
+        pdfDocument.finishPage(page);
+
+        File dir = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOCUMENTS), "VacationReports");
+        if (!dir.exists()) dir.mkdirs();
+
+        File file = new File(dir, "Vacation_Report.pdf");
+        try {
+            pdfDocument.writeTo(new FileOutputStream(file));
+            Toast.makeText(this, "PDF saved to " + file.getAbsolutePath(), Toast.LENGTH_LONG).show();
+        } catch (IOException e) {
+            e.printStackTrace();
+            Toast.makeText(this, "Error saving PDF: " + e.getMessage(), Toast.LENGTH_LONG).show();
+        }
+
+        pdfDocument.close();
     }
 }
