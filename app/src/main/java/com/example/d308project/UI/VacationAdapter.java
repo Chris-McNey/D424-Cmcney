@@ -13,6 +13,7 @@ import com.example.d308project.entities.Vacation;
 import java.util.ArrayList;
 import java.util.List;
 
+//Separate Adapters from UI facilitate scalability
 public class VacationAdapter extends RecyclerView.Adapter<VacationAdapter.VacationViewHolder> {
 
     private List<Vacation> Vacations = new ArrayList<>();

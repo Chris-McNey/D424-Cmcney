@@ -11,6 +11,7 @@ import com.example.d308project.entities.Vacation;
 import net.sqlcipher.database.SQLiteDatabase;
 import net.sqlcipher.database.SupportFactory;
 
+//Database with entities and DAOs abstract SQL to facilitate scalability
 @Database(entities = {Vacation.class, Excursion.class}, version = 5, exportSchema = false)
 public abstract class VacationDatabaseBuilder extends RoomDatabase {
     private static volatile VacationDatabaseBuilder INSTANCE;

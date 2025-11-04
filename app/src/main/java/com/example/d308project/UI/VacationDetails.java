@@ -29,6 +29,7 @@ import java.util.Date;
 import java.util.List;
 import java.util.Locale;
 
+//Separate UI activities allow independent testing to facilitate scalability
 public class VacationDetails extends AppCompatActivity {
 
     private EditText editTitle, editHotel;

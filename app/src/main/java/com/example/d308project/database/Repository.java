@@ -10,6 +10,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 //database
+//Repository class acts as single point of truth to facilitate scalability
 public class Repository {
     private final ExcursionDAO excursionDAO;
     private final VacationDAO vacationDAO;

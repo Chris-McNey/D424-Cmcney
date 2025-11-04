@@ -13,6 +13,7 @@ import com.example.d308project.entities.Excursion;
 import java.util.ArrayList;
 import java.util.List;
 
+//Separate Adapters from UI facilitate scalability
 public class ExcursionAdapter extends RecyclerView.Adapter<ExcursionAdapter.ExcursionViewHolder> {
 
     private List<Excursion> Excursions = new ArrayList<>();

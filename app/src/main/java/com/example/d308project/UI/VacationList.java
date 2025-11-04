@@ -26,6 +26,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
+//Separate UI activities allow independent testing to facilitate scalability
 public class VacationList extends AppCompatActivity {
 
     private Repository repository;
@@ -176,6 +177,7 @@ public class VacationList extends AppCompatActivity {
 
         for (Vacation v : vacations) {
             String vacationHeader = "Vacation: " + v.getVacationTitle() + " (" + v.getStartDate() + " - " + v.getEndDate() + ")";
+            //StaticLayout prevents cutting off text which makes adding new fields easy facilitating scalability
             StaticLayout vacationLayout = new StaticLayout(
                     vacationHeader, textPaint, canvas.getWidth() - 2 * xMargin,
                     Layout.Alignment.ALIGN_NORMAL, 1.0f, 0, false);
