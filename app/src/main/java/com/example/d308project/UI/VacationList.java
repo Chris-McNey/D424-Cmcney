@@ -56,7 +56,7 @@ public class VacationList extends AppCompatActivity {
 
         vacationAdapter = new VacationAdapter(this);
         recyclerView.setAdapter(vacationAdapter);
-
+        // FloatingActionButtons make adding vacations and excursions easy and intuitive for a user-friendly GUI
         FloatingActionButton fab = findViewById(R.id.floatingActionButton);
         fab.setOnClickListener(v -> {
             Intent intent = new Intent(this, VacationDetails.class);
@@ -65,6 +65,7 @@ public class VacationList extends AppCompatActivity {
 
         loadVacations();
 
+        //SearchView makes it easy to find the vacation or excursion users are looking for for a user-friendly GUI
         searchView.setOnQueryTextListener(new SearchView.OnQueryTextListener() {
             @Override
             public boolean onQueryTextSubmit(String query) {

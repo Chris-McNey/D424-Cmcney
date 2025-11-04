@@ -180,6 +180,7 @@ public class VacationDetails extends AppCompatActivity {
 
         if (title.isEmpty() || hotel.isEmpty() || startDateString.isEmpty() || endDateString.isEmpty()) {
             //Field Validation
+            //Field Validations make it so users cannot make incorrect inputs for a user-friendly GUI
             Toast.makeText(this, "All fields must be filled", Toast.LENGTH_LONG).show();
             return;
         }

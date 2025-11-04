@@ -7,6 +7,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import com.example.d308project.R;
 
 //example of inheritance
+//Clear progression of layouts (Main page, vacation list, excursion list) for user-friendly GUI
 public class MainActivity extends AppCompatActivity {
 
     public static int numAlert = 0;
