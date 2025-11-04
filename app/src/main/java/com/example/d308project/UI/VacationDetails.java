@@ -178,6 +178,7 @@ public class VacationDetails extends AppCompatActivity {
         String hotel = editHotel.getText().toString().trim();
 
         if (title.isEmpty() || hotel.isEmpty() || startDateString.isEmpty() || endDateString.isEmpty()) {
+            //Field Validation
             Toast.makeText(this, "All fields must be filled", Toast.LENGTH_LONG).show();
             return;
         }
@@ -187,6 +188,7 @@ public class VacationDetails extends AppCompatActivity {
             Date start = sdf.parse(startDateString);
             Date end = sdf.parse(endDateString);
             if (start.after(end)) {
+                //Date Validation
                 Toast.makeText(this, "End date must be after start date", Toast.LENGTH_LONG).show();
                 return;
             }
@@ -220,6 +222,7 @@ public class VacationDetails extends AppCompatActivity {
 
         for (Excursion e : repository.getAllExcursions()) {
             if (e.getVacationID() == vacationID) {
+                //Delete Validation
                 Toast.makeText(this, "Cannot delete a vacation with excursions", Toast.LENGTH_LONG).show();
                 return;
             }
@@ -236,6 +239,7 @@ public class VacationDetails extends AppCompatActivity {
         try {
             Date date = sdf.parse(dateString);
             if (date.before(new Date())) {
+                //Date Validation
                 Toast.makeText(this, "Alert date must be in the future", Toast.LENGTH_LONG).show();
                 return;
             }

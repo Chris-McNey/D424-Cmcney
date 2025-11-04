@@ -22,9 +22,11 @@ public interface ExcursionDAO {
     @Delete
     void delete(Excursion excursion);
 
+    //SQL Injection Prevention
     @Query("SELECT * FROM excursions ORDER BY excursionID ASC")
     List<Excursion> getAllExcursions();
 
+    //SQL Injection Prevention
     @Query("SELECT * FROM excursions WHERE vacationID = :vacationId ORDER BY excursionID ASC")
     List<Excursion> getAssociatedExcursions(int vacationId);
 }

@@ -123,6 +123,7 @@ public class ExcursionDetails extends AppCompatActivity {
             Date endDate = sdf.parse(associatedVacation.getEndDate());
 
             if (excursionDateCheck.before(startDate) || excursionDateCheck.after(endDate)) {
+                //Date Validation
                 Toast.makeText(this, "Excursion Date must be within the Vacation's Start and End dates", Toast.LENGTH_LONG).show();
                 return;
             }

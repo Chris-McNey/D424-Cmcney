@@ -22,6 +22,7 @@ public interface VacationDAO {
     @Delete
     void delete(Vacation vacation);
 
+    //SQL Injection protection
     @Query("SELECT * FROM vacations ORDER BY vacationId ASC")
     List<Vacation> getAllVacations();
 }
