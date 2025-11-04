@@ -5,6 +5,7 @@ import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.Paint;
 import android.graphics.pdf.PdfDocument;
+import android.net.Uri;
 import android.os.Bundle;
 import android.os.Environment;
 import android.text.Layout;
@@ -23,6 +24,7 @@ import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -34,6 +36,9 @@ public class VacationList extends AppCompatActivity {
     private RecyclerView recyclerView;
     private SearchView searchView;
     private List<Vacation> allVacations = new ArrayList<>();
+    private static final int CREATE_FILE_REQUEST_CODE = 100;
+    private List<Vacation> reportVacations;
+    private List<Excursion> reportExcursions;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -142,14 +147,34 @@ public class VacationList extends AppCompatActivity {
     }
 
     private void generateVacationReport() {
-        List<Vacation> vacations = repository.getAllVacations();
-        List<Excursion> excursions = repository.getAllExcursions();
+        reportVacations = repository.getAllVacations();
+        reportExcursions = repository.getAllExcursions();
 
-        if (vacations.isEmpty()) {
+        if (reportVacations.isEmpty()) {
             Toast.makeText(this, "No vacations to include in report.", Toast.LENGTH_SHORT).show();
             return;
         }
 
+        Intent intent = new Intent(Intent.ACTION_CREATE_DOCUMENT);
+        intent.addCategory(Intent.CATEGORY_OPENABLE);
+        intent.setType("application/pdf");
+        intent.putExtra(Intent.EXTRA_TITLE, "Vacation_Report.pdf");
+        startActivityForResult(intent, CREATE_FILE_REQUEST_CODE);
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+
+        if (requestCode == CREATE_FILE_REQUEST_CODE && resultCode == RESULT_OK) {
+            if (data != null && data.getData() != null) {
+                Uri uri = data.getData();
+                savePdfToUri(uri);
+            }
+        }
+    }
+
+    private void savePdfToUri(Uri uri) {
         PdfDocument pdfDocument = new PdfDocument();
         PdfDocument.PageInfo pageInfo = new PdfDocument.PageInfo.Builder(595, 842, 1).create();
         PdfDocument.Page page = pdfDocument.startPage(pageInfo);
@@ -175,9 +200,8 @@ public class VacationList extends AppCompatActivity {
         canvas.drawText("Vacation Report", xMargin, y, titlePaint);
         y += 30;
 
-        for (Vacation v : vacations) {
+        for (Vacation v : reportVacations) {
             String vacationHeader = "Vacation: " + v.getVacationTitle() + " (" + v.getStartDate() + " - " + v.getEndDate() + ")";
-            //StaticLayout prevents cutting off text which makes adding new fields easy facilitating scalability
             StaticLayout vacationLayout = new StaticLayout(
                     vacationHeader, textPaint, canvas.getWidth() - 2 * xMargin,
                     Layout.Alignment.ALIGN_NORMAL, 1.0f, 0, false);
@@ -197,7 +221,7 @@ public class VacationList extends AppCompatActivity {
             canvas.restore();
             y += hotelLayout.getHeight() + 10;
 
-            for (Excursion e : excursions) {
+            for (Excursion e : reportExcursions) {
                 if (e.getVacationID() == v.getVacationId()) {
                     String excursionText = "- Excursion: " + e.getExcursionTitle() + " (" + e.getExcursionDate() + ")";
                     StaticLayout excursionLayout = new StaticLayout(
@@ -232,18 +256,15 @@ public class VacationList extends AppCompatActivity {
 
         pdfDocument.finishPage(page);
 
-        File dir = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOCUMENTS), "VacationReports");
-        if (!dir.exists()) dir.mkdirs();
-
-        File file = new File(dir, "Vacation_Report.pdf");
-        try {
-            pdfDocument.writeTo(new FileOutputStream(file));
-            Toast.makeText(this, "PDF saved to " + file.getAbsolutePath(), Toast.LENGTH_LONG).show();
+        try (OutputStream outputStream = getContentResolver().openOutputStream(uri)) {
+            pdfDocument.writeTo(outputStream);
+            Toast.makeText(this, "PDF saved successfully!", Toast.LENGTH_LONG).show();
         } catch (IOException e) {
             e.printStackTrace();
             Toast.makeText(this, "Error saving PDF: " + e.getMessage(), Toast.LENGTH_LONG).show();
-        }
+        } finally {
+            pdfDocument.close();
 
-        pdfDocument.close();
+        }
     }
 }
